@@ -7,6 +7,7 @@ class Cat(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     name: Mapped[str]
     color: Mapped[str]
+    pet_count: Mapped[Optional[int]]
     personality: Mapped[str]
     caretaker_id: Mapped[Optional[int]] = mapped_column(ForeignKey("caretaker.id"))
     caretaker: Mapped[Optional["Caretaker"]] = relationship(back_populates="cats")
@@ -17,6 +18,7 @@ class Cat(db.Model):
             name=self.name, 
             color=self.color,
             personality=self.personality,
+            pet_count=self.pet_count if self.pet_couunt else 0,
             caretaker=self.caretaker.name if self.caretaker_id else None
         )
 
@@ -31,6 +33,7 @@ class Cat(db.Model):
             name=name, 
             color=color, 
             personality=personality,
+            pet_count=cat_data.get("pet_count", None),
             caretaker_id=cat_data.get("caretaker_id", None)
         )
 
