@@ -18,7 +18,7 @@ class Cat(db.Model):
             name=self.name, 
             color=self.color,
             personality=self.personality,
-            pet_count=self.pet_count if self.pet_couunt else 0,
+            pet_count=self.pet_count if self.pet_count else 0,
             caretaker=self.caretaker.name if self.caretaker_id else None
         )
 
